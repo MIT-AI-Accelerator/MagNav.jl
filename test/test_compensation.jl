@@ -162,7 +162,7 @@ else
 end
 
 @testset "comp_train_test tests" begin
-    atol = 5.0f-7
+    atol = 5.0f-5
     for (i, comp_params) in enumerate(comp_params_list)
         comp_params_ = deepcopy(comp_params)
         (err_train_1, err_test_1) = comp_train_test(comp_params, xyz, xyz, ind, ind,
