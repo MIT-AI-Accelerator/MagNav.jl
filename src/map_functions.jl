@@ -830,7 +830,7 @@ function map_fill!(map_map::Matrix, map_xx::Vector, map_yy::Vector; k::Int = 3)
     pts  = vcat(vec(repeat(map_xx', ny, 1)[ind0])', vec(repeat(map_yy, 1, nx)[ind0])') # xx & yy at ind0 [2 x N0]
     vals = vec(map_map[ind1]) # map data at ind1 [N1]
     tree = KDTree(float.(data))
-    inds = knn(tree, pts, k, true)[1]
+    inds = knn(tree, pts, k)[1]
 
     j = 0
     for i in eachindex(map_map)
@@ -2743,7 +2743,8 @@ function map_border_sort(yy::Vector, xx::Vector, dy, dx)
         pt = ll_out[:, i-1]
         ll_nn = ll[:, vec(all(abs.(ll .- pt) .< d3; dims = 1))]
         try
-            ind_nn = nn(KDTree(ll_nn), pt)[1]
+            tree   = KDTree(ll_nn)
+            ind_nn = nn(tree, pt)[1]
             ind    = vec(all(ll_nn[:, ind_nn] .≈ ll; dims = 1))
         catch _
             @info("full border not sorted")
